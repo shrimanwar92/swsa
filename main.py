@@ -308,6 +308,16 @@ def sync_history_and_enrich(all_snapshots: list[dict], output_dir: str = "output
 
 
 if __name__ == "__main__":
+    anchor_friday_str = get_anchor_friday_ist().strftime("%d-%m-%Y")
+    report_pdf_path = Path("output/master") / f"STAGE_REPORT_{anchor_friday_str}.pdf"
+
+    if report_pdf_path.exists():
+        print(
+            f"Report for Friday ({anchor_friday_str}) already exists at"
+            f" {report_pdf_path}. Skipping run."
+        )
+        raise SystemExit(0)
+    
     benchmark_symbol = "^NSEI"
 
     config = configparser.ConfigParser(allow_no_value=True)

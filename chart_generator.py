@@ -44,21 +44,24 @@ class ChartColor(str, Enum):
 
 def get_anchor_friday_ist(now_ist: datetime | None = None) -> date:
     """
-    Returns Friday's date if today is Friday (at/after 15:30 IST),
+    Returns Friday's date if today is Friday at/after 15:30 IST,
     otherwise returns the most recent completed Friday in IST.
     """
-    now = now_ist.astimezone(IST) if now_ist else datetime.now(IST)
-    today = now.date()
+    if now_ist is None:
+        now = datetime.now(IST)
+    elif now_ist.tzinfo is None:
+        now = IST.localize(now_ist)
+    else:
+        now = now_ist.astimezone(IST)
 
-    # weekday(): Monday=0 ... Friday=4, Saturday=5, Sunday=6
+    today = now.date()
     days_since_friday = (today.weekday() - 4) % 7
     last_friday = today - timedelta(days=days_since_friday)
 
     if today.weekday() == 4:
         market_close = now.replace(hour=15, minute=30, second=0, microsecond=0)
         if now < market_close:
-            return today - timedelta(days=7)
-        return today
+            return last_friday - timedelta(days=7)
 
     return last_friday
 
