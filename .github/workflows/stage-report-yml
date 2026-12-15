@@ -3,7 +3,7 @@ name: Stage Analysis Report
 on:
   schedule:
     # Runs Friday at 15:45 IST (10:15 UTC) — after NSE market close
-    - cron: "15 10 * * 5"
+    - cron: "30 12 * * 5"
   workflow_dispatch:
 
 permissions:
